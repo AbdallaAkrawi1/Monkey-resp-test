@@ -55,6 +55,9 @@ class MainActivity : AppCompatActivity() {
         items.add(GridItem.Header(getString(R.string.section_arabic)))
         ChannelStore.arabicChannels.forEach { items.add(GridItem.ChannelTile(it)) }
 
+        items.add(GridItem.Header(getString(R.string.section_sports)))
+        ChannelStore.sportsChannels.forEach { items.add(GridItem.ChannelTile(it)) }
+
         items.add(GridItem.Header(getString(R.string.section_international)))
         ChannelStore.internationalChannels.forEach { items.add(GridItem.ChannelTile(it)) }
 

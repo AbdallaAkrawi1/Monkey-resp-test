@@ -29,6 +29,22 @@ channel is free-to-air on Nilesat/Arabsat and otherwise carried by paid TV
 legal online option. **Spacetoon Go** and **Shahid** are freemium: a free
 ad-supported catalogue plus a paid tier for the rest.
 
+### رياضة · Sports
+
+| Tile | Source |
+| --- | --- |
+| الرياضية العراقية | Al Iraqiya Sports (Iraqi Media Network), free |
+| الكأس | Al Kass (Qatar), free-to-air |
+| دبي الرياضية | Dubai Sports via AWAAN |
+| أبوظبي الرياضية | Abu Dhabi Sports |
+| beIN SPORTS XTRA | beIN's own free channel on Pluto TV — **US only** |
+| FIFA+ | FIFA's free live football and archive |
+
+**beIN Sports premium is not included and will not be.** The beIN channels
+carrying the Champions League, Premier League and Ligue 1 in MENA are
+subscription-only; there is no free legal source for them. The tiles above are
+free-to-air Arab sports broadcasters plus beIN's own free XTRA channel.
+
 ### International
 
 YouTube, Pluto TV, Tubi, Plex, The Roku Channel, Samsung TV Plus — all free and

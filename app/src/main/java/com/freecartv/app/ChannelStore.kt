@@ -70,6 +70,50 @@ object ChannelStore {
         )
     )
 
+    /**
+     * Sports. beIN's premium channels are subscription-only and are deliberately
+     * not listed; what is here is free-to-air Arab sports broadcasters, beIN's own
+     * free XTRA channel, and FIFA's free platform.
+     */
+    val sportsChannels = listOf(
+        Channel(
+            "الرياضية العراقية",
+            "https://imn.iq/en/channels/iraqi-sports",
+            "Al Iraqiya Sports · مجاني",
+            "#146356"
+        ),
+        Channel(
+            "الكأس",
+            "https://www.alkass.net",
+            "Al Kass · قناة مفتوحة",
+            "#8C1D3F"
+        ),
+        Channel(
+            "دبي الرياضية",
+            "https://awaan.ae",
+            "Dubai Sports · AWAAN",
+            "#1B4D8F"
+        ),
+        Channel(
+            "أبوظبي الرياضية",
+            "https://www.admn.ae/en/brand/4197607/abu-dhabi-sports",
+            "Abu Dhabi Sports · مفتوحة",
+            "#5C4326"
+        ),
+        Channel(
+            "beIN SPORTS XTRA",
+            "https://pluto.tv/en/live-tv/5df975e2b27cf5000921c102",
+            "beIN's free channel · US only",
+            "#4A1D6B"
+        ),
+        Channel(
+            "FIFA+",
+            "https://www.plus.fifa.com/en/",
+            "Free live football & archive",
+            "#123F2B"
+        )
+    )
+
     /** Free ad-supported international services. */
     val internationalChannels = listOf(
         Channel("YouTube", "https://www.youtube.com", "Videos & free live channels", "#FF0000"),
