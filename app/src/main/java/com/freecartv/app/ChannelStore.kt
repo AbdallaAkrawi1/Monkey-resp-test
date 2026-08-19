@@ -5,16 +5,73 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * All preset channels point at free, ad-supported streaming services.
- * "Custom" channels are user-added website URLs (their own legal
- * subscriptions, local broadcaster sites, etc.), stored locally on-device.
+ * Preset channels all point at each broadcaster's own official free stream —
+ * either the channel's own site or its official YouTube channel. Nothing here
+ * is a third-party rebroadcast.
+ *
+ * Some services are geo-restricted, and a few broadcasters move their live-page
+ * URLs around over time; if a tile stops working, it can be replaced with a
+ * custom channel pointing at the current address.
  */
 object ChannelStore {
 
     private const val PREFS = "free_car_tv_prefs"
     private const val KEY_CUSTOM = "custom_channels"
 
-    val defaultChannels = listOf(
+    /** Arabic, Iraqi and Kurdish channels — official free streams. */
+    val arabicChannels = listOf(
+        Channel(
+            "MBC / شاهد",
+            "https://shahid.mbc.net/ar/mbcchannels",
+            "قنوات MBC المباشرة · مجاني مع إعلانات",
+            "#0E2C55"
+        ),
+        Channel(
+            "العربية",
+            "https://www.alarabiya.net/live",
+            "Al Arabiya · أخبار مباشر",
+            "#B02A30"
+        ),
+        Channel(
+            "الجزيرة مباشر",
+            "https://www.youtube.com/@aljazeeramubasher/live",
+            "Al Jazeera Mubasher · بث مباشر",
+            "#C8912A"
+        ),
+        Channel(
+            "الشرقية",
+            "https://www.alsharqiya.com/ar/sharqiya-live",
+            "Al Sharqiya · قناة عراقية",
+            "#1B6B4A"
+        ),
+        Channel(
+            "سبيستون",
+            "https://spacetoongo.com",
+            "Spacetoon Go · رسوم متحركة",
+            "#5B2E8C"
+        ),
+        Channel(
+            "كرتون نتورك",
+            "https://www.youtube.com/@CartoonNetworkArabic.official",
+            "Cartoon Network Arabic · القناة الرسمية",
+            "#0F5C2E"
+        ),
+        Channel(
+            "رووداو",
+            "https://www.rudaw.net/english/onair/tv/live",
+            "Rudaw · كوردستان",
+            "#0B4F6C"
+        ),
+        Channel(
+            "كوردستان24",
+            "https://www.kurdistan24.net/en/live",
+            "Kurdistan 24 · بث مباشر",
+            "#7A3E12"
+        )
+    )
+
+    /** Free ad-supported international services. */
+    val internationalChannels = listOf(
         Channel("YouTube", "https://www.youtube.com", "Videos & free live channels", "#FF0000"),
         Channel("Pluto TV", "https://pluto.tv/live-tv", "Free ad-supported live TV", "#1F1147"),
         Channel("Tubi", "https://tubitv.com/live", "Free movies & live TV", "#F35339"),

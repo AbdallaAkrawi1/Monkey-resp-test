@@ -21,10 +21,15 @@ class MainActivity : AppCompatActivity() {
 
         val grid = findViewById<RecyclerView>(R.id.channelGrid)
         val spanCount = (resources.configuration.screenWidthDp / 200).coerceIn(3, 6)
-        grid.layoutManager = GridLayoutManager(this, spanCount)
+        val layoutManager = GridLayoutManager(this, spanCount)
+        layoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int) =
+                if (::adapter.isInitialized && adapter.isFullWidth(position)) spanCount else 1
+        }
+        grid.layoutManager = layoutManager
 
         adapter = ChannelAdapter(
-            channels = allChannels(),
+            items = buildGridItems(),
             onChannelClick = { channel ->
                 val intent = Intent(this, PlayerActivity::class.java)
                 intent.putExtra(PlayerActivity.EXTRA_URL, channel.url)
@@ -40,11 +45,28 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         hideSystemBars()
-        adapter.updateChannels(allChannels())
+        adapter.updateItems(buildGridItems())
     }
 
-    private fun allChannels(): List<Channel> =
-        ChannelStore.defaultChannels + ChannelStore.getCustomChannels(this)
+    /** Arabic channels lead, then international services, then anything the driver added. */
+    private fun buildGridItems(): List<GridItem> {
+        val items = mutableListOf<GridItem>()
+
+        items.add(GridItem.Header(getString(R.string.section_arabic)))
+        ChannelStore.arabicChannels.forEach { items.add(GridItem.ChannelTile(it)) }
+
+        items.add(GridItem.Header(getString(R.string.section_international)))
+        ChannelStore.internationalChannels.forEach { items.add(GridItem.ChannelTile(it)) }
+
+        val custom = ChannelStore.getCustomChannels(this)
+        if (custom.isNotEmpty()) {
+            items.add(GridItem.Header(getString(R.string.section_custom)))
+            custom.forEach { items.add(GridItem.ChannelTile(it)) }
+        }
+
+        items.add(GridItem.AddTile)
+        return items
+    }
 
     private fun maybeConfirmRemove(channel: Channel) {
         if (!channel.custom) return
@@ -53,7 +75,7 @@ class MainActivity : AppCompatActivity() {
             .setMessage(getString(R.string.remove_channel_message, channel.name))
             .setPositiveButton(R.string.action_remove) { _, _ ->
                 ChannelStore.removeCustomChannel(this, channel)
-                adapter.updateChannels(allChannels())
+                adapter.updateItems(buildGridItems())
             }
             .setNegativeButton(R.string.action_cancel, null)
             .show()
@@ -82,7 +104,7 @@ class MainActivity : AppCompatActivity() {
                     return@setPositiveButton
                 }
                 ChannelStore.addCustomChannel(this, name, url)
-                adapter.updateChannels(allChannels())
+                adapter.updateItems(buildGridItems())
             }
             .setNegativeButton(R.string.action_cancel, null)
             .show()

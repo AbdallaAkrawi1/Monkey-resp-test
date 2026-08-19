@@ -14,4 +14,7 @@
     <string name="action_remove">Remove</string>
     <string name="invalid_url">Please enter a valid https:// address</string>
     <string name="invalid_name">Please enter a channel name</string>
+    <string name="section_arabic">القنوات العربية · Arabic</string>
+    <string name="section_international">International</string>
+    <string name="section_custom">My channels</string>
 </resources>

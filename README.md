@@ -7,24 +7,42 @@ just extended to a small grid of channels.
 
 ## What's included out of the box
 
-All preset tiles point at services that are genuinely free and legal, no
-account or payment required:
+Every preset tile points at the broadcaster's **own** official stream — either
+its website or its official YouTube channel. No third-party rebroadcasts.
 
-- YouTube
-- Pluto TV
-- Tubi
-- Plex
-- The Roku Channel
-- Samsung TV Plus
+### القنوات العربية · Arabic, Iraqi & Kurdish
 
-Availability of each service varies by country — some are US-only. Long-press
-any tile you added yourself to remove it, and use the **+ Add Channel** tile to
-add any other legal streaming site you have access to (a service you already
-subscribe to, your national broadcaster's site, etc.).
+| Tile | Source |
+| --- | --- |
+| MBC / شاهد | Shahid's free ad-supported tier (MBC live channels + 30 FAST channels) |
+| العربية | Al Arabiya live |
+| الجزيرة مباشر | Al Jazeera Mubasher official YouTube live |
+| الشرقية | Al Sharqiya (Iraq) official live page |
+| سبيستون | Spacetoon Go (free tier, account required) |
+| كرتون نتورك | Cartoon Network Arabic official YouTube channel |
+| رووداو | Rudaw live TV |
+| كوردستان24 | Kurdistan 24 live |
+
+Note on **Cartoon Network**: there is no official free *live* web stream — the
+channel is free-to-air on Nilesat/Arabsat and otherwise carried by paid TV
+(OSN, beIN). The tile opens its official YouTube channel, which is the free,
+legal online option. **Spacetoon Go** and **Shahid** are freemium: a free
+ad-supported catalogue plus a paid tier for the rest.
+
+### International
+
+YouTube, Pluto TV, Tubi, Plex, The Roku Channel, Samsung TV Plus — all free and
+ad-supported, though several are US-only.
+
+Use the **+ Add Channel** tile for any other legal streaming site you have
+access to, and long-press a tile you added to remove it.
 
 This app does **not** include, or link to, pirated IPTV playlists or unlicensed
-cable/satellite streams — those aren't legal to redistribute, so they're not
-part of this project.
+cable/satellite rebroadcasts — those aren't legal to redistribute, so they're
+not part of this project.
+
+Broadcasters do move their live-page URLs around. If a tile stops loading,
+re-add it as a custom channel with the current address.
 
 ## Getting the APK
 

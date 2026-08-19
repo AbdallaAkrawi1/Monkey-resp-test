@@ -9,40 +9,57 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 
 class ChannelAdapter(
-    private var channels: List<Channel>,
+    private var items: List<GridItem>,
     private val onChannelClick: (Channel) -> Unit,
     private val onChannelLongClick: (Channel) -> Unit,
     private val onAddClick: () -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
-        private const val TYPE_CHANNEL = 0
-        private const val TYPE_ADD = 1
+        private const val TYPE_HEADER = 0
+        private const val TYPE_CHANNEL = 1
+        private const val TYPE_ADD = 2
     }
 
-    fun updateChannels(newChannels: List<Channel>) {
-        channels = newChannels
+    fun updateItems(newItems: List<GridItem>) {
+        items = newItems
         notifyDataSetChanged()
     }
 
-    override fun getItemCount() = channels.size + 1
+    /** Headers span the full grid width; tiles occupy a single column. */
+    fun isFullWidth(position: Int) = items[position] is GridItem.Header
 
-    override fun getItemViewType(position: Int) =
-        if (position == channels.size) TYPE_ADD else TYPE_CHANNEL
+    override fun getItemCount() = items.size
+
+    override fun getItemViewType(position: Int) = when (items[position]) {
+        is GridItem.Header -> TYPE_HEADER
+        is GridItem.ChannelTile -> TYPE_CHANNEL
+        GridItem.AddTile -> TYPE_ADD
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        return if (viewType == TYPE_ADD) {
-            AddViewHolder(inflater.inflate(R.layout.item_add_channel, parent, false))
-        } else {
-            ChannelViewHolder(inflater.inflate(R.layout.item_channel, parent, false))
+        return when (viewType) {
+            TYPE_HEADER -> HeaderViewHolder(inflater.inflate(R.layout.item_header, parent, false))
+            TYPE_ADD -> AddViewHolder(inflater.inflate(R.layout.item_add_channel, parent, false))
+            else -> ChannelViewHolder(inflater.inflate(R.layout.item_channel, parent, false))
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (holder) {
-            is ChannelViewHolder -> holder.bind(channels[position], onChannelClick, onChannelLongClick)
-            is AddViewHolder -> holder.itemView.setOnClickListener { onAddClick() }
+        when (val item = items[position]) {
+            is GridItem.Header -> (holder as HeaderViewHolder).bind(item.title)
+            is GridItem.ChannelTile ->
+                (holder as ChannelViewHolder).bind(item.channel, onChannelClick, onChannelLongClick)
+            GridItem.AddTile -> holder.itemView.setOnClickListener { onAddClick() }
+        }
+    }
+
+    class HeaderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val title: TextView = itemView.findViewById(R.id.headerTitle)
+
+        fun bind(text: String) {
+            title.text = text
         }
     }
 
