@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Free Car TV</string>
+    <string name="app_subtitle">Free, legal, ad-supported streaming — built for your car screen</string>
+    <string name="add_channel">Add Channel</string>
+    <string name="back_to_channels">Back to channels</string>
+    <string name="channel_name_hint">Channel name (e.g. My Local News)</string>
+    <string name="channel_url_hint">Website address (https://…)</string>
+    <string name="add_channel_help">Add any legal streaming website you already have access to — for example a service you subscribe to, or your country\'s free broadcaster site.</string>
+    <string name="dialog_add_title">Add a channel</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="remove_channel_title">Remove channel?</string>
+    <string name="remove_channel_message">Remove \"%1$s\" from your channel list?</string>
+    <string name="action_remove">Remove</string>
+    <string name="invalid_url">Please enter a valid https:// address</string>
+    <string name="invalid_name">Please enter a channel name</string>
+</resources>
