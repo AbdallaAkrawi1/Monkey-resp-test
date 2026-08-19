@@ -88,4 +88,8 @@ Standard Gradle/Android Studio project (Kotlin, AGP 8.5.2, minSdk 21).
 ./gradlew assembleDebug
 ```
 
+To build on your own machine instead of GitHub Actions, see
+**[BUILD-LOCAL.md](BUILD-LOCAL.md)** — step-by-step for Android Studio or the
+command line.
+
 Channel list lives in `app/src/main/java/com/freecartv/app/ChannelStore.kt`.
