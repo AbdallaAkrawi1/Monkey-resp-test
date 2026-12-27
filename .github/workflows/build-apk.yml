@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,9 +26,26 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk free-car-tv.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: free-car-tv-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: free-car-tv.apk
           if-no-files-found: error
+
+      # Publishes a direct, public download link that needs no GitHub login:
+      # https://github.com/<owner>/<repo>/releases/latest/download/free-car-tv.apk
+      - name: Publish APK to the rolling "latest" release
+        if: github.ref_name == 'claude/byd-car-screen-tv-apk-9zfvhi' || github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create latest \
+            --title "Free Car TV — latest build" \
+            --notes "Debug APK, installable by sideloading. Rebuilt automatically on every push." \
+            --latest \
+            || echo "release already exists"
+          gh release upload latest free-car-tv.apk --clobber
