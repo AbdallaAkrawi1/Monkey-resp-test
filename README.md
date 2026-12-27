@@ -80,6 +80,42 @@ the build happens on GitHub Actions instead, automatically:
 4. Exact menu names vary by DiLink OS version/model — search your specific
    model in a BYD/DiLink modding community if a step doesn't match.
 
+## Changing channels without re-installing
+
+The channel list lives in **`app/src/main/assets/channels.json`**, not in the
+code. On launch the app draws the grid from its cached copy (or the copy bundled
+in the APK), then refreshes from a URL in the background. Edit that one file and
+the car picks up the change on its next start — no rebuild, no USB, no re-install.
+
+Tap **⟳ Channels** on the home screen to see when the list last updated, change
+the source address, or force an update now.
+
+The default source is this repo's raw `channels.json`. **A private repository's
+raw URL needs a token, so the refresh will fail silently while this repo is
+private** — the app just keeps using the built-in list. To make remote updates
+work, either make the repo public, or put `channels.json` somewhere publicly
+reachable (a public Gist works) and paste that address into ⟳ Channels.
+
+Format:
+
+```json
+{
+  "sections": [
+    {
+      "title": "Section heading",
+      "channels": [
+        { "name": "Tile name", "url": "https://…", "subtitle": "small text", "color": "#0E2C55" }
+      ]
+    }
+  ]
+}
+```
+
+`name` and `url` are required; `subtitle` and `color` are optional. Only
+`http://` and `https://` addresses are accepted. A malformed entry is skipped
+rather than breaking the whole list, and a failed or unparseable download leaves
+the previous list in place.
+
 ## Development
 
 Standard Gradle/Android Studio project (Kotlin, AGP 8.5.2, minSdk 21).
@@ -92,4 +128,5 @@ To build on your own machine instead of GitHub Actions, see
 **[BUILD-LOCAL.md](BUILD-LOCAL.md)** — step-by-step for Android Studio or the
 command line.
 
-Channel list lives in `app/src/main/java/com/freecartv/app/ChannelStore.kt`.
+Channel list lives in `app/src/main/assets/channels.json` (see above).
+`ChannelStore.kt` now only holds the channels added on the device itself.

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "updated": "2026-12-27",
+  "_comment": "Edit this file to change the channels. The app fetches it on launch, so changes reach the car without rebuilding the APK. Each channel needs name and url; subtitle and color are optional. Only http:// and https:// urls are accepted.",
+  "sections": [
+    {
+      "title": "القنوات العربية · Arabic",
+      "channels": [
+        {
+          "name": "MBC / شاهد",
+          "url": "https://shahid.mbc.net/ar/mbcchannels",
+          "subtitle": "قنوات MBC المباشرة · مجاني مع إعلانات",
+          "color": "#0E2C55"
+        },
+        {
+          "name": "العربية",
+          "url": "https://www.alarabiya.net/live",
+          "subtitle": "Al Arabiya · أخبار مباشر",
+          "color": "#B02A30"
+        },
+        {
+          "name": "الجزيرة مباشر",
+          "url": "https://www.youtube.com/@aljazeeramubasher/live",
+          "subtitle": "Al Jazeera Mubasher · بث مباشر",
+          "color": "#C8912A"
+        },
+        {
+          "name": "الشرقية",
+          "url": "https://www.alsharqiya.com/ar/sharqiya-live",
+          "subtitle": "Al Sharqiya · قناة عراقية",
+          "color": "#1B6B4A"
+        },
+        {
+          "name": "سبيستون",
+          "url": "https://spacetoongo.com",
+          "subtitle": "Spacetoon Go · رسوم متحركة",
+          "color": "#5B2E8C"
+        },
+        {
+          "name": "كرتون نتورك",
+          "url": "https://www.youtube.com/@CartoonNetworkArabic.official",
+          "subtitle": "Cartoon Network Arabic · القناة الرسمية",
+          "color": "#0F5C2E"
+        },
+        {
+          "name": "رووداو",
+          "url": "https://www.rudaw.net/english/onair/tv/live",
+          "subtitle": "Rudaw · كوردستان",
+          "color": "#0B4F6C"
+        },
+        {
+          "name": "كوردستان24",
+          "url": "https://www.kurdistan24.net/en/live",
+          "subtitle": "Kurdistan 24 · بث مباشر",
+          "color": "#7A3E12"
+        }
+      ]
+    },
+    {
+      "title": "رياضة · Sports",
+      "channels": [
+        {
+          "name": "الرياضية العراقية",
+          "url": "https://imn.iq/en/channels/iraqi-sports",
+          "subtitle": "Al Iraqiya Sports · مجاني",
+          "color": "#146356"
+        },
+        {
+          "name": "الكأس",
+          "url": "https://www.alkass.net",
+          "subtitle": "Al Kass · قناة مفتوحة",
+          "color": "#8C1D3F"
+        },
+        {
+          "name": "دبي الرياضية",
+          "url": "https://awaan.ae",
+          "subtitle": "Dubai Sports · AWAAN",
+          "color": "#1B4D8F"
+        },
+        {
+          "name": "أبوظبي الرياضية",
+          "url": "https://www.admn.ae/en/brand/4197607/abu-dhabi-sports",
+          "subtitle": "Abu Dhabi Sports · مفتوحة",
+          "color": "#5C4326"
+        },
+        {
+          "name": "beIN SPORTS XTRA",
+          "url": "https://pluto.tv/en/live-tv/5df975e2b27cf5000921c102",
+          "subtitle": "beIN's free channel · US only",
+          "color": "#4A1D6B"
+        },
+        {
+          "name": "FIFA+",
+          "url": "https://www.plus.fifa.com/en/",
+          "subtitle": "Free live football & archive",
+          "color": "#123F2B"
+        }
+      ]
+    },
+    {
+      "title": "International",
+      "channels": [
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com",
+          "subtitle": "Videos & free live channels",
+          "color": "#FF0000"
+        },
+        {
+          "name": "Pluto TV",
+          "url": "https://pluto.tv/live-tv",
+          "subtitle": "Free ad-supported live TV",
+          "color": "#1F1147"
+        },
+        {
+          "name": "Tubi",
+          "url": "https://tubitv.com/live",
+          "subtitle": "Free movies & live TV",
+          "color": "#F35339"
+        },
+        {
+          "name": "Plex",
+          "url": "https://watch.plex.tv/live-tv",
+          "subtitle": "Free live TV & on demand",
+          "color": "#E5A00D"
+        },
+        {
+          "name": "The Roku Channel",
+          "url": "https://therokuchannel.roku.com/live-tv",
+          "subtitle": "Free live TV channels",
+          "color": "#6F1AB1"
+        },
+        {
+          "name": "Samsung TV Plus",
+          "url": "https://www.samsungtvplus.com",
+          "subtitle": "Free live TV channels",
+          "color": "#1428A0"
+        }
+      ]
+    }
+  ]
+}
